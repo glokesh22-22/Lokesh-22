@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J Umesh Reddy — Cloud &amp; DevOps Engineer</title>
+<link rel="https://www.linkedin.com/in/j-umesh-reddy-011182419?utm_source=share_via&utm_content=profile&utm_medium=member_android" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e13;
+    --surface:#111820;
+    --surface-2:#161f29;
+    --line: rgba(255,255,255,0.08);
+    --amber:#ffb454;
+    --teal:#5ee6c8;
+    --text:#e7edf3;
+    --muted:#8b98a5;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--amber); color:#0a0e13; }
+
+  h1,h2,h3,.mono{ font-family:'JetBrains Mono', monospace; }
+
+  .bg-grid{
+    position:fixed; inset:0; z-index:-3;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+    opacity:0.5;
+  }
+  #bgCanvas{
+    position:fixed; inset:0; z-index:-2;
+    width:100vw; height:100vh; display:block;
+  }
+  .cloud{
+    position:fixed; z-index:-1; border-radius:50%;
+    filter: blur(90px); pointer-events:none;
+    animation: drift 30s ease-in-out infinite alternate;
+  }
+  .cloud.a{ width:38vw; height:38vw; min-width:320px; min-height:320px; background:var(--amber); opacity:0.09; top:-8%; left:-6%; }
+  .cloud.b{ width:34vw; height:34vw; min-width:300px; min-height:300px; background:var(--teal); opacity:0.08; bottom:-10%; right:-6%; animation-delay:-14s; animation-direction:alternate-reverse; }
+  @keyframes drift{
+    from{ transform:translate(0,0); }
+    to{ transform:translate(6vw,8vh); }
+  }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 1.75rem; position:relative; z-index:1; }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  header.hero{
+    padding:5.5rem 0 3rem;
+    text-align:center;
+  }
+  .avatar-wrap{
+    width:132px; height:132px; margin:0 auto 1.5rem;
+    border-radius:50%;
+    position:relative;
+    perspective:600px;
+  }
+  .avatar{
+    width:100%; height:100%; border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--amber);
+    box-shadow:0 0 0 6px rgba(255,180,84,0.08), 0 10px 30px rgba(0,0,0,0.5);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    display:block;
+  }
+  .avatar-fallback{
+    width:100%; height:100%; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-weight:800; font-size:2.6rem;
+    background:linear-gradient(135deg, var(--surface-2), var(--surface));
+    border:2px solid var(--amber);
+    color:var(--amber);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--teal); font-size:0.85rem; letter-spacing:0.14em;
+    text-transform:uppercase; margin:0 0 0.6rem;
+  }
+  .eyebrow::before{ content:'$ whoami'; display:block; color:var(--muted); font-size:0.8rem; margin-bottom:0.3rem; opacity:0.7;}
+  h1{
+    font-size:2.4rem; margin:0 0 0.4rem; font-weight:800; letter-spacing:-0.5px;
+    color:#fff;
+  }
+  .role{
+    color:var(--muted); font-size:1.05rem; margin:0 0 1.6rem;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .role .amber{ color:var(--amber); }
+  .bio{ max-width:640px; margin:0 auto 2rem; color:var(--muted); font-size:1.02rem; }
+
+  .links{ display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; }
+  .links a{
+    font-family:'JetBrains Mono',monospace; font-size:0.85rem; font-weight:500;
+    color:var(--text); text-decoration:none;
+    padding:0.55rem 1.1rem; border-radius:8px;
+    border:1px solid var(--line); background:var(--surface);
+    transition:border-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  .links a:hover{ border-color:var(--amber); color:var(--amber); transform:translateY(-2px); }
+
+  section{ padding:4rem 0; border-top:1px solid var(--line); }
+  section:first-of-type{ border-top:none; }
+  .section-head{ display:flex; align-items:baseline; gap:0.6rem; margin-bottom:2rem; }
+  .section-head .tag{
+    font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:0.85rem;
+  }
+  h2{ font-size:1.5rem; margin:0; color:#fff; }
+
+  .ring-stage{
+    height:280px; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center;
+    perspective:1000px; cursor:grab; user-select:none; touch-action:none;
+  }
+  .ring-stage:active{ cursor:grabbing; }
+  .ring{
+    position:relative; width:1px; height:1px;
+    transform-style:preserve-3d;
+    animation:spin 26s linear infinite;
+  }
+  .ring-stage:hover .ring, .ring.paused{ animation-play-state:paused; }
+  @keyframes spin{ from{ transform:rotateY(0deg); } to{ transform:rotateY(360deg); } }
+  .chip{
+    position:absolute; top:-22px; left:-64px;
+    width:128px; height:44px; border-radius:10px;
+    background:var(--surface); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:0.82rem; font-weight:500;
+    backface-visibility:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    transition:border-color .3s ease, color .3s ease;
+  }
+  .chip:nth-child(odd){ color:var(--amber); }
+  .chip:nth-child(even){ color:var(--teal); }
+  .chip:hover{ border-color:currentColor; }
+  .ring-hint{ text-align:center; color:var(--muted); font-size:0.8rem; font-family:'JetBrains Mono',monospace; opacity:0.7; }
+
+  .timeline{ position:relative; padding-left:2rem; }
+  .timeline::before{
+    content:''; position:absolute; left:0.4rem; top:0.4rem; bottom:0.4rem; width:2px;
+    background:linear-gradient(var(--amber), var(--teal));
+    opacity:0.35;
+  }
+  .tl-item{ position:relative; margin-bottom:2rem; perspective:800px; }
+  .tl-item::before{
+    content: attr(data-n);
+    position:absolute; left:-2rem; top:0.15rem; width:1rem; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--bg);
+    background:var(--amber); border-radius:50%; width:1.4rem; height:1.4rem;
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:1.4rem 1.6rem; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    transform-style:preserve-3d; will-change:transform;
+  }
+  .card:hover{ border-color:rgba(255,180,84,0.4); box-shadow:0 16px 30px rgba(0,0,0,0.4); }
+  .card h3{ margin:0 0 0.2rem; font-size:1.05rem; color:#fff; font-weight:700; }
+  .card .meta{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal); display:block; margin-bottom:0.8rem; }
+  .card ul{ margin:0; padding-left:1.1rem; color:var(--muted); }
+  .card li{ margin-bottom:0.4rem; }
+  .card p{ margin:0; color:var(--muted); }
+
+  .cert-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1.2rem; }
+  .cert-card{ height:150px; perspective:900px; }
+  .cert-inner{
+    position:relative; width:100%; height:100%; transition:transform .6s cubic-bezier(.2,.8,.2,1);
+    transform-style:preserve-3d;
+  }
+  .cert-card:hover .cert-inner, .cert-card:focus-within .cert-inner{ transform:rotateY(180deg); }
+  .cert-face{
+    position:absolute; inset:0; backface-visibility:hidden;
+    border-radius:12px; border:1px solid var(--line); background:var(--surface);
+    padding:1.2rem; display:flex; flex-direction:column; justify-content:center;
+  }
+  .cert-face.front h3{ margin:0 0 0.4rem; font-size:1rem; color:#fff; }
+  .cert-face.front .meta{ font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--amber); }
+  .cert-face.back{ transform:rotateY(180deg); background:var(--surface-2); color:var(--muted); font-size:0.88rem; }
+  .cert-face.front::after{
+    content:'hover / tap ↻'; position:absolute; bottom:0.7rem; right:0.9rem;
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--muted); opacity:0.6;
+  }
+
+  .contact{ text-align:center; }
+  .contact p{ color:var(--muted); max-width:520px; margin:0 auto 1.6rem; }
+  .btn{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-weight:700;
+    background:linear-gradient(135deg, var(--amber), #ff8f6b);
+    color:#0a0e13; padding:0.9rem 2.2rem; border-radius:10px; text-decoration:none;
+    box-shadow:0 12px 24px rgba(255,180,84,0.18);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{ transform:translateY(-3px); box-shadow:0 16px 30px rgba(255,180,84,0.28); }
+
+  footer{
+    text-align:center; padding:2.2rem 0 3rem; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:0.85rem;
+    border-top:1px solid var(--line);
+  }
+  footer a{ color:var(--teal); text-decoration:none; }
+  footer a:hover{ color:var(--amber); }
+
+  @media (max-width:640px){
+    h1{ font-size:1.9rem; }
+    .ring-stage{ height:220px; }
+    .chip{ width:104px; height:38px; font-size:0.74rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ring{ animation:none; }
+    .cloud{ animation:none; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<canvas id="bgCanvas"></canvas>
+<div class="cloud a"></div>
+<div class="cloud b"></div>
+
+<div class="wrap">
+<div class="back-nav reveal" style="transition-delay: 0.1s;">
+            <a href="index.html">← Back to Team Directory</a>
+        </div>
+
+  <header class="hero reveal">
+    <div class="avatar-wrap">
+      <img class="avatar" id="avatarImg" alt="J Umesh Reddy"
+        src="https://base44.app/api/apps/6a38e1d905cc4b751eac5458/files/mp/public/6a38e1d905cc4b751eac5458/b1e8237d2_34534.png"
+        onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',innerHTML:'JR'}))">
+    </div>
+    <p class="eyebrow">J Umesh Reddy</p>
+    <h1>Cloud &amp; DevOps, in progress</h1>
+    <p class="role">B.Tech CSE · Kuppam Engineering College · <span class="amber">Expected 2028</span></p>
+    <p class="bio">
+      Forward-thinking Computer Science Engineering student passionate about building scalable
+      infrastructure, exploring AWS cloud computing, and leveraging modern deployment pipelines
+      and generative AI to solve real problems.
+    </p>
+    <div class="links">
+      <a href="https://github.com/umesh1222" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/j-umesh-reddy-011182419?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" title="Add your LinkedIn URL">LinkedIn ↗</a>
+      <a href="https://base44.app/api/apps/6a38e1d905cc4b751eac5458/files/mp/public/6a38e1d905cc4b751eac5458/22594ad6b_UMESHRESUME.docx" target="_blank" rel="noopener">Résumé ↓</a>
+      <a href="mailto:reddyumesh341@gmail.com">Email</a>
+    </div>
+  </header>
+
+  <section id="stack" class="reveal">
+    <div class="section-head"><span class="tag">01 /</span><h2>Stack in orbit</h2></div>
+    <div class="ring-stage" id="ringStage">
+      <div class="ring" id="ring">
+        <div class="chip">AWS Cloud</div>
+        <div class="chip">Python</div>
+        <div class="chip">Java &amp; C</div>
+        <div class="chip">Git / GitHub</div>
+        <div class="chip">Linux</div>
+      </div>
+    </div>
+    <p class="ring-hint">drag to spin — hover to pause</p>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="section-head"><span class="tag">02 /</span><h2>About</h2></div>
+    <p style="color:var(--muted)">
+      I focus on cloud architecture and continuous deployment practices. Through hands-on
+      internships and project work I've built a foundation in core AWS services, modern hosting
+      environments, and backend-as-a-service tools. Outside of coding, I engage with the tech
+      community as a campus ambassador — bridging brands and student talent.
+    </p>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head"><span class="tag">03 /</span><h2>Experience &amp; leadership</h2></div>
+    <div class="timeline">
+      <div class="tl-item" data-n="1">
+        <div class="card">
+          <h3>Short-Term Intern — AWS Cloud Computing &amp; DevOps</h3>
+          <span class="meta">Online Training Program</span>
+          <ul>
+            <li>Completed intensive training on core AWS services, cloud infrastructure management, and deployment strategies.</li>
+            <li>Explored DevOps fundamentals, integrating hosting platforms like Netlify via GitHub for streamlined deployment.</li>
+            <li>Gained exposure to backend-as-a-service tooling using Supabase for database management.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item" data-n="2">
+        <div class="card">
+          <h3>Internshala Student Partner</h3>
+          <span class="meta">Kuppam Engineering College</span>
+          <ul>
+            <li>Spearheaded campus outreach to promote skill development and professional opportunities among peers.</li>
+            <li>Facilitated engagement between the student body and the Internshala platform.</li>
+          </ul>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <div class="section-head"><span class="tag">04 /</span><h2>Certifications &amp; workshops</h2></div>
+    <div class="cert-grid">
+     
+     
+      <div class="cert-card" tabindex="0">
+        <div class="cert-inner">
+          <div class="cert-face front"><span class="meta">NASSCOM</span><h3>Digital 101 Journey</h3></div>
+          <div class="cert-face back">Foundational certification in digital fluency and modern technology awareness.</div>
+        </div>
+      </div>
+      <div class="cert-card" tabindex="0">
+        <div class="cert-inner">
+          <div class="cert-face front"><span class="meta">Workshop</span><h3>Advanced Python Programming</h3></div>
+          <div class="cert-face back">Practical workshop focused on complex Python implementations and programming logic.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <div class="section-head" style="justify-content:center"><span class="tag">05 /</span><h2>Let's connect</h2></div>
+    <p>
+      Currently looking for new opportunities, collaborations, and tech discussions. Whether
+      it's about AWS projects or you just want to say hi — I'll get back to you.
+    </p>
+    <a class="btn" href="mailto:reddyumesh341@gmail.com">Send an email →</a>
+  </section>
+
+  <footer>
+    <a href="tel:+916281144775">+91 62811 44775</a> · <a href="mailto:reddyumesh341@gmail.com">reddyumesh341@gmail.com</a>
+  </footer>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{ threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const ring = document.getElementById('ring');
+  const chips = ring.querySelectorAll('.chip');
+  const radius = 210;
+  chips.forEach((chip, i)=>{
+    const angle = (360 / chips.length) * i;
+    chip.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+  });
+
+  const stage = document.getElementById('ringStage');
+  let dragging = false, startX = 0, startRotation = 0, currentRotation = 0;
+
+  stage.addEventListener('pointerdown', (e)=>{
+    dragging = true;
+    startX = e.clientX;
+    startRotation = currentRotation;
+    ring.style.animationPlayState = 'paused';
+    ring.classList.add('paused');
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', (e)=>{
+    if(!dragging) return;
+    const delta = (e.clientX - startX) * 0.4;
+    currentRotation = startRotation + delta;
+    ring.style.transform = `rotateY(${currentRotation}deg)`;
+  });
+  function endDrag(){ dragging = false; }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointerleave', endDrag);
+
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateZ(4px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = ''; });
+  });
+
+  // animated background: drifting node network, pseudo-3D via depth-scaled parallax
+  (function(){
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, dpr;
+    let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0;
+
+    function resize(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('mousemove', (e)=>{
+      targetMouseX = (e.clientX / w - 0.5);
+      targetMouseY = (e.clientY / h - 0.5);
+    });
+
+    const COUNT = Math.min(70, Math.floor((w*h)/18000));
+    const nodes = [];
+    for(let i=0;i<COUNT;i++){
+      const depth = Math.random(); // 0 = far, 1 = near
+      nodes.push({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        vx: (Math.random()-0.5) * (0.15 + depth*0.35),
+        vy: (Math.random()-0.5) * (0.15 + depth*0.35),
+        depth,
+        r: 1 + depth*2.2
+      });
+    }
+    const LINK_DIST = 130;
+    const colors = ['255,180,84', '94,230,200'];
+
+    function step(){
+      mouseX += (targetMouseX - mouseX) * 0.04;
+      mouseY += (targetMouseY - mouseY) * 0.04;
+      ctx.clearRect(0,0,w,h);
+
+      for(const n of nodes){
+        n.x += n.vx; n.y += n.vy;
+        if(n.x < -20) n.x = w+20; if(n.x > w+20) n.x = -20;
+        if(n.y < -20) n.y = h+20; if(n.y > h+20) n.y = -20;
+      }
+
+      // links first (behind dots)
+      for(let i=0;i<nodes.length;i++){
+        for(let j=i+1;j<nodes.length;j++){
+          const a = nodes[i], b = nodes[j];
+          const dx = a.x-b.x, dy = a.y-b.y;
+          const dist = Math.sqrt(dx*dx+dy*dy);
+          if(dist < LINK_DIST){
+            const alpha = (1 - dist/LINK_DIST) * 0.14 * ((a.depth+b.depth)/2 + 0.3);
+            ctx.strokeStyle = `rgba(${colors[0]},${alpha})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(a.x + mouseX*a.depth*18, a.y + mouseY*a.depth*18);
+            ctx.lineTo(b.x + mouseX*b.depth*18, b.y + mouseY*b.depth*18);
+            ctx.stroke();
+          }
+        }
+      }
+      // nodes
+      for(let i=0;i<nodes.length;i++){
+        const n = nodes[i];
+        const px = n.x + mouseX*n.depth*18;
+        const py = n.y + mouseY*n.depth*18;
+        ctx.beginPath();
+        ctx.arc(px, py, n.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(${colors[i%2]},${0.25 + n.depth*0.45})`;
+        ctx.fill();
+      }
+
+      if(!reduceMotion) requestAnimationFrame(step);
+    }
+    step();
+    if(reduceMotion){
+      // draw a single static frame, no loop
+    }
+  })();
+</script>
+</body>
+</html>
